@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { motion, useReducedMotion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { ArrowRight, Award, Download, ExternalLink, Mail, Menu, X } from 'lucide-react'
+import { Analytics } from '@vercel/analytics/react'
 import { certificates, projects, skills } from './data'
 import DeepNovaPage from './DeepNovaPage'
 import ProjectDetailsPage from './ProjectDetailsPage'
@@ -201,5 +202,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <BrowserRouter><div className="app-shell"><Navbar/><Routes><Route path="/" element={<Portfolio/>}/><Route path="/projects/deepnova" element={<DeepNovaPage/>}/><Route path="/projects/:slug" element={<ProjectDetailsPage/>}/></Routes><Footer/></div></BrowserRouter>
+  return <BrowserRouter><div className="app-shell"><Navbar/><Routes><Route path="/" element={<Portfolio/>}/><Route path="/projects/deepnova" element={<DeepNovaPage/>}/><Route path="/projects/:slug" element={<ProjectDetailsPage/>}/></Routes><Footer/></div><Analytics /></BrowserRouter>
 }
